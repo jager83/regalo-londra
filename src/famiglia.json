@@ -1,6 +1,6 @@
 [
-  {"id":"roberto","nome":"Roberto","foto1":"private/foto/roberto-01.jpeg","foto2":null,"centro":[0.45,0.39],"zoom":4.3,"colore":"#1d3557","gambe":"#2b2b3a","abito":"giacca","altezza":1},
-  {"id":"lorella","nome":"Lorella","foto1":"private/foto/lorella-01.jpeg","foto2":null,"centro":[0.47,0.31],"zoom":5.2,"colore":"#c1121f","gambe":"#3a2e39","abito":"vestito","altezza":0.92},
-  {"id":"giulia","nome":"Giulia","foto1":"private/foto/giulia-01.jpeg","foto2":null,"centro":[0.5,0.4],"zoom":2.6,"colore":"#8ecae6","gambe":"#f1c7a5","abito":"vestito","altezza":0.72},
-  {"id":"silvia","nome":"Silvia","foto1":"private/foto/silvia-02.jpeg","foto2":null,"centro":[0.48,0.26],"zoom":6.2,"colore":"#ffafcc","gambe":"#f1c7a5","abito":"vestito","altezza":0.58}
+  {"id":"roberto","nome":"Roberto","foto1":"private/foto/roberto-01.jpeg","foto2":"private/foto/roberto-lorella.jpeg","centro":[0.45,0.39],"zoom":4.3,"colore":"#1d3557","gambe":"#2b2b3a","abito":"giacca","altezza":1,"centro2":[0.33,0.235],"zoom2":8},
+  {"id":"lorella","nome":"Lorella","foto1":"private/foto/lorella-01.jpeg","foto2":"private/foto/roberto-lorella.jpeg","centro":[0.47,0.31],"zoom":5.2,"colore":"#c1121f","gambe":"#3a2e39","abito":"vestito","altezza":0.92,"centro2":[0.53,0.25],"zoom2":8},
+  {"id":"giulia","nome":"Giulia","foto1":"private/foto/giulia-01.jpeg","foto2":null,"centro":[0.61,0.44],"zoom":5,"colore":"#8ecae6","gambe":"#f1c7a5","abito":"vestito","altezza":0.72},
+  {"id":"silvia","nome":"Silvia","foto1":"private/foto/silvia-02.jpeg","foto2":"private/foto/silvia-01.jpeg","centro":[0.48,0.26],"zoom":6.2,"colore":"#ffafcc","gambe":"#f1c7a5","abito":"vestito","altezza":0.58,"centro2":[0.63,0.235],"zoom2":7}
 ]
