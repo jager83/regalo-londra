@@ -34,7 +34,7 @@ L'animazione SHALL comporsi di 7 scene in quest'ordine: apertura, valigia, volo,
 
 ### Requirement: Contenuto delle scene
 
-Ogni scena SHALL mostrare il contenuto concordato: casa e titolo «Per Lorella»; valigia che si riempie di oggetti londinesi; aereo di carta con i visi ai finestrini; Londra che si apre come un libro pop-up (Big Ben, bus rosso, cabina telefonica, Tower Bridge); Londra che scorre in parallasse dietro la famiglia che cammina; festa con «Buon compleanno Lorella! Nel 2027 si va a Londra»; carta d'imbarco finale.
+Ogni scena SHALL mostrare il contenuto concordato: nei primi 3 secondi il cartello «Alza il volume» con l'altoparlante, poi casa e titolo «Per Lorella»; valigia che si riempie di oggetti londinesi; aereo di carta con i visi ai finestrini; Londra che si apre come un libro pop-up (Big Ben, bus rosso, cabina telefonica, Tower Bridge); Londra che scorre in parallasse dietro la famiglia che cammina; festa con «Buon compleanno Lorella! Nel 2027 si va a Londra»; carta d'imbarco finale.
 
 #### Scenario: Londra che scorre
 - **WHEN** è in corso la scena "Londra che scorre"

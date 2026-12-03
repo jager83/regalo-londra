@@ -1,6 +1,6 @@
-// Scena 1: colline a strati, casa di carta, titolo «Per Lorella» a lettere ritagliate, la famiglia entra.
+// Scena 1: cartello «Alza il volume», poi colline a strati, casa di carta, titolo «Per Lorella» a lettere ritagliate, la famiglia entra.
 import { el, set } from '../lib/svg.js';
-import { P, PAPER_SHADOW, ritagli } from '../lib/paper.js';
+import { P, PAPER_SHADOW, STRAPPO, ritagli } from '../lib/paper.js';
 import { colline, nuvola, sole } from '../lib/paesaggio.js';
 import { ease, jitter, lerp, pop, progress } from '../lib/stopmotion.js';
 import { createFamily, jump, walk } from '../lib/puppet.js';
@@ -26,6 +26,19 @@ const albero = (group, x, scala) => {
   el('circle', { cy: -200, r: 85, fill: P.teal }, node);
 };
 
+// Cartello iniziale: altoparlante di carta con le onde che si accendono a scatti.
+const volume = (group) => {
+  const node = el('g', {}, group);
+  el('rect', { x: -330, y: -270, width: 660, height: 540, fill: P.cream, filter: STRAPPO }, node);
+  const icona = el('g', { transform: 'translate(-40, -110)', filter: PAPER_SHADOW }, node);
+  el('path', { d: 'M -110 -40 L -60 -40 L 10 -100 L 10 100 L -60 40 L -110 40 Z', fill: P.navy }, icona);
+  const onde = ['M 50 -40 Q 80 0 50 40', 'M 85 -75 Q 135 0 85 75', 'M 120 -110 Q 190 0 120 110']
+    .map((d) => el('path', { d, fill: 'none', stroke: P.coral, 'stroke-width': 16, 'stroke-linecap': 'round' }, icona));
+  set(ritagli(node, 'ALZA IL', { size: 90 }).node, { transform: 'translate(0, 100)' });
+  set(ritagli(node, 'VOLUME', { size: 110 }).node, { transform: 'translate(0, 225)' });
+  return { node, onde };
+};
+
 export const apertura = {
   id: 'apertura',
   duration: 14,
@@ -40,12 +53,16 @@ export const apertura = {
     albero(group, 990, 0.8);
     colline(group, { base: PRATO, color: P.teal, amp: 40, seed: 11, width, height });
     const titoli = [
-      { ...ritagli(group, 'PER', { size: 110 }), y: 260, inizio: 0.5 },
-      { ...ritagli(group, 'LORELLA', { size: 140 }), y: 440, inizio: 1.4 },
+      { ...ritagli(group, 'PER', { size: 110 }), y: 260, inizio: 3.2 },
+      { ...ritagli(group, 'LORELLA', { size: 140 }), y: 440, inizio: 4.1 },
     ];
     const persone = createFamily(group, { famiglia, idPrefix });
+    const cartello = volume(group);
 
     return (t) => {
+      const scala = 1.3 * pop(t, 0.1) * (1 - ease(progress(t, 2.6, 3.1)));
+      set(cartello.node, { display: scala > 0 ? 'inline' : 'none', transform: `translate(${540 + jitter('volume-x', t, 3)}, ${900 + jitter('volume-y', t, 3)}) rotate(${-3 + jitter('volume-r', t, 1.5)}) scale(${scala})` });
+      cartello.onde.forEach((onda, i) => set(onda, { opacity: Math.floor(t * 4) % 4 > i ? 1 : 0.15 }));
       set(sun, { transform: `translate(820, 760) scale(${1 + Math.sin(t * 2) * 0.03})` });
       nuvole.forEach((n, i) => set(n.node, { transform: `translate(${n.x + t * (12 + i * 8)}, ${n.y + jitter(`nuvola-${i}`, t, 2)}) scale(${n.s})` }));
       titoli.forEach((titolo) => {
