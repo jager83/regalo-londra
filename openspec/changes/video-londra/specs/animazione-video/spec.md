@@ -54,7 +54,7 @@ L'ultima scena SHALL mostrare una carta d'imbarco di carta con passeggeri Robert
 
 ### Requirement: Sagome della famiglia
 
-L'animazione SHALL raffigurare quattro sagome di carta snodate, con testa, busto, braccia e gambe articolati, in proporzione: Roberto 100%, Lorella 92%, Giulia 72%, Silvia 58%. I vestiti MUST essere blu navy per Roberto, rosso per Lorella, azzurro per Giulia e rosa per Silvia.
+L'animazione SHALL raffigurare quattro sagome di carta snodate a bambola, con testa, busto, braccia e gambe uniti da fermacampioni e vestiti in tinta unita, in proporzione: Roberto 100%, Lorella 92%, Giulia 72%, Silvia 58%. I vestiti MUST essere blu navy per Roberto, rosso corallo per Lorella, azzurro per Giulia e rosa per Silvia.
 
 #### Scenario: Proporzioni
 - **WHEN** le quattro sagome stanno in piedi sulla stessa linea
@@ -62,7 +62,7 @@ L'animazione SHALL raffigurare quattro sagome di carta snodate, con testa, busto
 
 ### Requirement: Visi fotografici
 
-Ogni sagoma SHALL avere come testa il viso di una foto vera, ritagliato in un ovale con bordo bianco di carta e leggermente ruotato. Ogni persona MAY avere una seconda espressione, usata nella scena "festa e annuncio". Senza seconda foto MUST restare la prima.
+Ogni sagoma SHALL avere come testa il viso di una foto vera, scontornato lungo i capelli e il viso e incollato come adesivo con bordo crema di carta. Ogni persona MAY avere una seconda espressione, usata nella scena "festa e annuncio". Senza seconda foto MUST restare la prima.
 
 #### Scenario: Seconda espressione presente
 - **WHEN** una persona ha la seconda foto ed è in corso la scena "festa e annuncio"
@@ -72,9 +72,13 @@ Ogni sagoma SHALL avere come testa il viso di una foto vera, ritagliato in un ov
 - **WHEN** una persona non ha la seconda foto
 - **THEN** la sagoma mostra la prima foto in tutte le scene, senza errori
 
-#### Scenario: Inquadratura regolabile
-- **WHEN** si cambiano centro e zoom del viso nella configurazione della famiglia
-- **THEN** l'inquadratura del viso nell'ovale cambia di conseguenza, senza ritoccare la foto
+#### Scenario: Viso scelto nella foto di gruppo
+- **WHEN** si indica nella configurazione della famiglia la foto e quale viso prendere, contando da sinistra, e si esegue `npm run visi`
+- **THEN** il viso scelto viene scontornato in locale, centrato, e la sagoma lo usa senza ritoccare la foto
+
+#### Scenario: Viso non ancora scontornato
+- **WHEN** si genera il video e manca il viso scontornato di una persona
+- **THEN** la generazione si ferma e indica la persona e il comando `npm run visi`
 
 ### Requirement: Movimento a passo uno
 

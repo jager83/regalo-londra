@@ -6,7 +6,8 @@
     "test": "node --test",
     "serve": "node serve.mjs",
     "render": "node render.mjs",
-    "provino": "node render.mjs --provino"
+    "provino": "node render.mjs --provino",
+    "visi": "node tools/visi.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.43.1"

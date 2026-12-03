@@ -1,4 +1,5 @@
-// Funzioni pure della generazione: controlli, taglio audio, tempi dei fotogrammi.
+// Funzioni pure della generazione: controlli, taglio audio, tempi dei fotogrammi, visi da scontornare.
+import { facePath } from './puppet.js';
 
 export const validateCut = ({ inizio, fine }, durataMp3) => {
   if (!Number.isFinite(inizio) || inizio < 0) return `audio.inizio non valido: ${inizio}`;
@@ -13,6 +14,7 @@ export const missingFiles = ({ config, famiglia, needAudio, needPhotos }, exists
   if (!needPhotos) return errors;
   for (const persona of famiglia) {
     if (!persona.foto1 || !exists(persona.foto1)) errors.push(`Manca la prima foto di ${persona.nome}: ${persona.foto1}`);
+    if (!exists(facePath(persona.id, 1))) errors.push(`Manca il viso scontornato di ${persona.nome}: ${facePath(persona.id, 1)} (esegui npm run visi)`);
   }
   return errors;
 };
@@ -30,3 +32,8 @@ export const audioPlan = ({ inizio, fine, fadeIn, fadeOut }, from, duration, wit
 export const frameTimes = ({ from, duration, fps, provino }) => (provino
   ? Array.from({ length: Math.ceil(duration) }, (_, second) => from + second)
   : Array.from({ length: Math.round(duration * fps) }, (_, i) => from + i / fps));
+
+export const faceJobs = (famiglia) => famiglia.flatMap((persona) => [
+  { foto: persona.foto1, uscita: facePath(persona.id, 1), indice: persona.viso1 ?? 0 },
+  ...(persona.foto2 ? [{ foto: persona.foto2, uscita: facePath(persona.id, 2), indice: persona.viso2 ?? 0 }] : []),
+]);

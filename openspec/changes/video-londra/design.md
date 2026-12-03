@@ -34,14 +34,20 @@ Ogni scena calcola le pose su `step(t)`, quindi due fotogrammi a 30 fps nello st
 ### D3. Sagoma snodata come gruppo SVG gerarchico
 
 `src/lib/puppet.js` crea per persona un gruppo `<g>` con i pezzi annidati (busto, testa, braccia, avambracci, gambe), ognuno con il suo perno. Una posa è un oggetto `{ x, y, scale, angoli: { testa, bracioSx, … }, viso: 1|2 }`. Le scene interpolano tra pose chiave dentro il passo uno.
-- Il viso è un `<image>` dentro un `<clipPath>` ovale, con un ovale bianco più grande dietro e l'ombra condivisa. Centro e zoom arrivano da `src/famiglia.json`.
+- Il viso è un PNG trasparente già scontornato (`private/visi/<id>-<n>.png`) con il filtro adesivo: bordo crema e ombra. Lo produce `npm run visi` (`tools/visi.mjs` più `tools/scontorna.swift`). Apple Vision trova i visi, la maschera della persona viene intersecata con un ovale morbido attorno alla testa, il risultato è un quadrato centrato sul viso. Tutto in locale, le foto non escono dal Mac.
+- Pezzi in tinta unita uniti da fermacampioni dorati, ciascuno con un bordo crema sottile: la bambola di carta. Niente dettagli sui vestiti.
 - **Alternative**: sagome intere ruotate in blocco (meno espressive, si perde l'effetto fermacampioni).
 
 ### D4. Stile carta come filtri SVG condivisi
 
 `src/lib/paper.js` definisce una volta sola in `<defs>`:
-- l'ombra del cartoncino (`feDropShadow`);
-- la grana (`feTurbulence` a bassa intensità in `multiply`).
+- la palette pastello `P`;
+- l'ombra del cartoncino per i piani a strati (`feDropShadow`);
+- il bordo adesivo e il bordo dei pezzi (`feMorphology` sulla sagoma);
+- lo strappo per le lettere ritagliate e i nastri (`feTurbulence` più `feDisplacementMap`);
+- la grana (canvas statico in `multiply`).
+
+I titoli sono lettere ritagliate da riviste (`ritagli()`). Ogni scena è composta da piani di carta sovrapposti (`src/lib/paesaggio.js`: colline, nuvole, sole a cerchi, onde, skyline).
 
 Gli elementi li usano con `filter="url(#…)"`. Grana e ombra sono statiche, quindi non tremolano tra un fotogramma e l'altro.
 
@@ -60,7 +66,7 @@ Le opzioni sono `--scena <id>` (output separato `out/scena-<id>.mp4`) e `--provi
 ### D6. Configurazione separata dal codice
 
 - `config.json`: `audio.file`, `audio.inizio`, `audio.fine`, `audio.fadeIn`, `audio.fadeOut`, `fps`, `larghezza`, `altezza`, `slug`.
-- `src/famiglia.json`: per persona `nome`, `foto1`, `foto2` facoltativa, `centro: [x, y]` in proporzione alla foto, `zoom`, `colore`, `altezza`.
+- `src/famiglia.json`: per persona `nome`, `foto1` con `viso1`, `foto2` facoltativa con `viso2` (indice del viso da sinistra nella foto), `colore`, `gambe`, `abito`, `altezza`.
 - Le durate delle scene stanno nella timeline, accanto al codice delle scene, perché cambiano insieme al loro contenuto.
 
 ### D7. Struttura del repo e cosa si pubblica
@@ -102,7 +108,7 @@ Il controllo visivo avviene con il provino e l'anteprima. La prova finale si fa 
 ## Risks / Trade-offs
 
 - [Mancano 9 giorni e ci sono 7 scene] → Ordine di lavoro: base tecnica e generazione, poi le scene in ordine di importanza (biglietto, festa, Londra, apertura, volo, valigia). Ogni scena deve funzionare anche in versione semplice, poi si arricchisce.
-- [Foto non ancora disponibili] → Visi segnaposto in SVG finché non arrivano. L'inquadratura si regola solo da `famiglia.json`.
+- [Foto non ancora disponibili] → Visi segnaposto in SVG finché non arrivano. Quale viso prendere si indica in `famiglia.json`, poi `npm run visi`.
 - [Punti di taglio e "secondo ritornello" ignoti finché manca l'MP3] → Tempi in `config.json` e nella timeline, regolabili dopo l'ascolto. Se il ritornello cade tardi si sposta l'inizio del taglio.
 - [MP4 oltre i 50 MB] → Si alza `-crf`. Le superfici di carta a colori pieni si comprimono bene; la grana invece pesa, e se serve si riduce.
 - [Repo pubblico con i visi delle bambine e un brano protetto] → Online solo dall'11/12, `noindex`, percorso casuale, rimozione con `gh repo delete` dopo il compleanno. Rischio accettato da Roberto.

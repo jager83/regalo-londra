@@ -4,17 +4,15 @@ import { step } from './lib/stopmotion.js';
 import { el } from './lib/svg.js';
 import { addGrain, addPaperDefs } from './lib/paper.js';
 import { scenes } from './scene/index.js';
+import { facePath } from './lib/puppet.js';
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
 
+// Visi scontornati da npm run visi; quelli che mancano diventano segnaposto.
 const loadImage = (src) => new Promise((resolve) => {
-  if (!src) {
-    resolve(null);
-    return;
-  }
   const image = new Image();
-  image.onload = () => resolve({ src, w: image.naturalWidth, h: image.naturalHeight });
+  image.onload = () => resolve(src);
   image.onerror = () => resolve(null);
   image.src = src;
 });
@@ -23,8 +21,10 @@ const loadFamily = async () => {
   const famiglia = await (await fetch('./famiglia.json')).json();
   return Promise.all(famiglia.map(async (persona) => ({
     ...persona,
-    dims1: await loadImage(persona.foto1 && `../${persona.foto1}`),
-    dims2: await loadImage(persona.foto2 && `../${persona.foto2}`),
+    visi: [
+      await loadImage(`../${facePath(persona.id, 1)}`),
+      persona.foto2 ? await loadImage(`../${facePath(persona.id, 2)}`) : null,
+    ],
   })));
 };
 

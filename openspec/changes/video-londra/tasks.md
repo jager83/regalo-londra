@@ -2459,6 +2459,8 @@ Run: `git rm src/scene/cartello.js` e togliere da `src/scene/index.js` la riga `
 
 - [ ] 15.2 Foto vere. Roberto mette in `private/foto/` i file `<id>-1.jpg` e `<id>-2.jpg` (sostituendo quelli di prova); si regolano `centro` e `zoom` (eventualmente `centro2` e `zoom2`) in `src/famiglia.json`. Verifica: nel provino (`node render.mjs --provino && open out/provino.png`) ogni viso è centrato e riempie l'ovale, e nella festa compare la seconda espressione.
 
+- [x] 15.2b Restyling (feedback di Roberto: stile troppo semplice, visi non scontornati). Stile misto: piani di carta a strati, titoli a lettere ritagliate, palette pastello, sagome a bambola snodata in tinta unita, visi scontornati con Vision (`npm run visi`, `viso1`/`viso2` in `famiglia.json` al posto di `centro`/`zoom`). Verifica: `npm test` PASS e nel provino ogni viso è scontornato e centrato sulla sagoma.
+
 - [ ] 15.3 Taglio audio insieme a Roberto. Si ascolta l'MP3 in `private/london-calling.mp3`, si fissano `audio.inizio` e `audio.fine` in `config.json` e, se serve, si spostano le durate delle scene per far cadere `londra-popup` sul primo ritornello e `londra-scorre` sul secondo. Verifica: `npm test` PASS (totale e quota di Londra ancora rispettati); in anteprima i cambi di scena cadono sugli attacchi musicali concordati.
 
 - [ ] 15.4 Video definitivo. Verifica: `node render.mjs` termina con `Video: …/docs/173035b83cf8/video.mp4 (< 50 MB, 100–110 s)` e senza `⚠`. Se compare l'avviso dei 50 MB, alzare `crf` di 2 e rigenerare.

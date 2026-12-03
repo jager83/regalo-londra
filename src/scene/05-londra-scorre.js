@@ -1,5 +1,7 @@
 // Scena 5: Londra scorre in parallasse dietro la famiglia; due soste per la foto ricordo.
 import { el, set } from '../lib/svg.js';
+import { P, PAPER_SHADOW } from '../lib/paper.js';
+import { skyline, sole } from '../lib/paesaggio.js';
 import { progress, wrap } from '../lib/stopmotion.js';
 import { createFamily, walk } from '../lib/puppet.js';
 import { bigBen, buckingham, bus, cabina, londonEye, stPauls, taxi, towerBridge } from '../lib/londra.js';
@@ -28,20 +30,24 @@ export const londraScorre = {
   id: 'londra-scorre',
   duration: 25,
   create: (group, { famiglia, width, height, idPrefix }) => {
-    el('rect', { width, height, fill: '#cfe1f2' }, group);
+    el('rect', { width, height, fill: P.sky }, group);
+    set(sole(group), { transform: 'translate(300, 520)' });
+    const sfondo = skyline(group, { base: 1100, color: '#f7d08a', maxH: 260, seed: 3, velocita: 25, height });
     const lontano = piano(group, [stPauls, londonEye, bigBen, stPauls, londonEye, bigBen], { spazio: 600, base: 1100, scala: 0.8, velocita: 40 });
-    set(lontano.nodo, { opacity: 0.75 });
-    el('rect', { y: 1100, width, height: 250, fill: '#b8c0c8' }, group);
+    const palazzi = skyline(group, { base: 1350, color: P.salmon, maxH: 160, seed: 7, velocita: 80, height });
     const medio = piano(group, [buckingham, towerBridge, cabina, buckingham, towerBridge, cabina], { spazio: 1000, base: 1350, scala: 1, velocita: 110 });
-    el('rect', { y: 1350, width, height: height - 1350, fill: '#8d99ae' }, group);
+    el('rect', { y: 1350, width, height: height - 1350, fill: P.navy, filter: PAPER_SHADOW }, group);
     const traffico = piano(group, [bus, taxi], { spazio: 900, base: 1590, scala: 0.8, velocita: 260 });
-    el('rect', { y: 1640, width, height: height - 1640, fill: '#ced4da' }, group);
+    el('rect', { y: 1630, width, height: 24, fill: P.cream, filter: PAPER_SHADOW }, group);
+    el('rect', { y: 1650, width, height: height - 1650, fill: P.plum, filter: PAPER_SHADOW }, group);
     const persone = createFamily(group, { famiglia, idPrefix });
-    const flash = el('rect', { width, height, fill: '#fffaf0', opacity: 0 }, group);
+    const flash = el('rect', { width, height, fill: P.cream, opacity: 0 }, group);
 
     return (t) => {
       const moto = tempoInMoto(t);
+      sfondo.aggiorna(moto);
       lontano.aggiorna(moto);
+      palazzi.aggiorna(moto);
       medio.aggiorna(moto);
       traffico.aggiorna(moto);
       lontano.elementi.forEach((elemento) => elemento.ruota?.(moto * 12));
