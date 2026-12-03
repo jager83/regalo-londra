@@ -1,0 +1,14 @@
+{
+  "slug": "173035b83cf8",
+  "fps": 30,
+  "larghezza": 1080,
+  "altezza": 1920,
+  "crf": 20,
+  "audio": {
+    "file": "private/london-calling.mp3",
+    "inizio": 0,
+    "fine": 105,
+    "fadeIn": 0.5,
+    "fadeOut": 3
+  }
+}

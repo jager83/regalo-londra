@@ -1,0 +1,14 @@
+{
+  "name": "regalo-londra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node serve.mjs",
+    "render": "node render.mjs",
+    "provino": "node render.mjs --provino"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.43.1"
+  }
+}
