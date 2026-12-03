@@ -1,5 +1,4 @@
 // Ordine e durate delle scene. Una scena disegnata sostituisce il suo cartello.
-import { cartello } from './cartello.js';
 import { apertura } from './01-apertura.js';
 import { valigia } from './02-valigia.js';
 import { volo } from './03-volo.js';
