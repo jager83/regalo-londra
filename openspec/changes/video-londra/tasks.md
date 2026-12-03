@@ -2463,11 +2463,11 @@ Run: `git rm src/scene/cartello.js` e togliere da `src/scene/index.js` la riga `
 
 - [x] 15.3 Taglio audio insieme a Roberto. Si ascolta l'MP3 in `private/london-calling.mp3`, si fissano `audio.inizio` e `audio.fine` in `config.json` e, se serve, si spostano le durate delle scene per far cadere `londra-popup` sul primo ritornello e `londra-scorre` sul secondo. Verifica: `npm test` PASS (totale e quota di Londra ancora rispettati); in anteprima i cambi di scena cadono sugli attacchi musicali concordati.
 
-- [ ] 15.4 Video definitivo. Verifica: `node render.mjs` termina con `Video: …/docs/173035b83cf8/video.mp4 (< 50 MB, 100–115 s)` e senza `⚠`. Se compare l'avviso dei 50 MB, alzare `crf` di 2 e rigenerare.
+- [x] 15.4 Video definitivo. Verifica: `node render.mjs` termina con `Video: …/docs/173035b83cf8/video.mp4 (< 50 MB, 100–115 s)` e senza `⚠`. Se compare l'avviso dei 50 MB, alzare `crf` di 2 e rigenerare.
 
-- [ ] 15.5 Prova su Android in rete di casa. Verifica: con `node serve.mjs --docs --lan`, dal telefono all'indirizzo stampato si vede l'ingresso, il tocco fa partire il video con l'audio, il biglietto resta a fine video e «Riguarda» riparte. Anche col telefono girato in orizzontale il video è tutto visibile.
+- [x] 15.5 Prova su Android in rete di casa. Verifica: con `node serve.mjs --docs --lan`, dal telefono all'indirizzo stampato si vede l'ingresso, il tocco fa partire il video con l'audio, il biglietto resta a fine video e «Riguarda» riparte. Anche col telefono girato in orizzontale il video è tutto visibile.
 
-- [ ] 15.6 Commit del video. Verifica: `git ls-files docs/` elenca `index.html`, `.nojekyll`, `173035b83cf8/index.html`, `video.mp4` e `poster.jpg`, e `npm test` PASS.
+- [x] 15.6 Commit del video. Verifica: `git ls-files docs/` elenca `index.html`, `.nojekyll`, `173035b83cf8/index.html`, `video.mp4` e `poster.jpg`, e `npm test` PASS.
 
 ```bash
 git add -A src config.json docs
