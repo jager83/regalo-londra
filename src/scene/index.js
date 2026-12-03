@@ -1,5 +1,6 @@
 // Ordine e durate delle scene. Una scena disegnata sostituisce il suo cartello.
 import { cartello } from './cartello.js';
+import { biglietto } from './07-biglietto.js';
 
 export const scenes = [
   cartello('apertura', 12, 'Apertura', '#bfe3f0'),
@@ -8,7 +9,7 @@ export const scenes = [
   cartello('londra-popup', 18, 'Londra pop-up', '#d8e2dc'),
   cartello('londra-scorre', 25, 'Londra che scorre', '#cfe1f2'),
   cartello('festa', 13, 'Festa', '#ffe5ec'),
-  cartello('biglietto', 15, 'Biglietto', '#9d0208'),
+  biglietto,
 ];
 
 export const LONDRA = ['londra-popup', 'londra-scorre'];
