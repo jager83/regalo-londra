@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Un regalo per te</title>
+<style>
+/* base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #f3e9dc;
+  color: #1d3557;
+  font-family: "Arial Rounded MT Bold", "Arial Black", Arial, sans-serif;
+  overflow: hidden;
+}
+/* bottoni di carta */
+.paper-button {
+  background: #fffaf0;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 4px 6px 0 rgba(43, 29, 14, 0.3);
+  color: #c1121f;
+  font: inherit;
+  font-size: 1.25rem;
+  padding: 16px 28px;
+  transform: rotate(-2deg);
+}
+.paper-button:focus-visible {
+  outline: 4px solid #1d3557;
+  outline-offset: 4px;
+}
+/* ingresso */
+.gift {
+  align-content: center;
+  display: grid;
+  gap: 56px;
+  inset: 0;
+  justify-items: center;
+  position: fixed;
+}
+.gift__box {
+  background: #c1121f;
+  box-shadow: 8px 10px 0 rgba(43, 29, 14, 0.25);
+  height: 150px;
+  position: relative;
+  width: 190px;
+}
+.gift__ribbon {
+  background: #ffd166;
+  height: 100%;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 28px;
+}
+.gift__lid {
+  background: #9d0208;
+  box-shadow: 4px 6px 0 rgba(43, 29, 14, 0.25);
+  height: 44px;
+  left: -14px;
+  position: absolute;
+  top: -40px;
+  transition: transform 0.5s steps(4);
+  width: 218px;
+}
+.is-opening .gift__lid {
+  transform: translate(-30px, -140px) rotate(-24deg);
+}
+/* video */
+.player {
+  background: #000;
+  display: none;
+  inset: 0;
+  position: fixed;
+}
+.is-playing .player {
+  display: block;
+}
+.player__video {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+.player__message {
+  background: #fffaf0;
+  border-radius: 10px;
+  left: 50%;
+  padding: 20px 24px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-1deg);
+}
+.player__again {
+  bottom: 40px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) rotate(-2deg);
+}
+</style>
+</head>
+<body>
+<main class="gift">
+  <div class="gift__box" aria-hidden="true">
+    <div class="gift__ribbon"></div>
+    <div class="gift__lid"></div>
+  </div>
+  <button type="button" class="paper-button" id="open" aria-label="Tocca per aprire il tuo regalo">Tocca per aprire il tuo regalo</button>
+</main>
+<section class="player" aria-label="Video regalo">
+  <video class="player__video" id="video" src="video.mp4" poster="poster.jpg" preload="metadata" playsinline title="Buon compleanno Lorella: si va a Londra"></video>
+  <p class="player__message" id="status" role="status" hidden>Sto preparando il regalo…</p>
+  <div class="player__message" id="error" role="alert" hidden>
+    <p>Il video non si è caricato.</p>
+    <button type="button" class="paper-button" id="retry" aria-label="Riprova a caricare il video">Riprova</button>
+  </div>
+  <button type="button" class="paper-button player__again" id="again" aria-label="Riguarda il video" hidden>Riguarda</button>
+</section>
+<script>
+const body = document.body;
+const open = document.getElementById('open');
+const video = document.getElementById('video');
+const status = document.getElementById('status');
+const error = document.getElementById('error');
+const retry = document.getElementById('retry');
+const again = document.getElementById('again');
+
+const show = (node, visible) => {
+  node.hidden = !visible;
+};
+
+const showError = () => {
+  show(status, false);
+  show(again, false);
+  show(error, true);
+};
+
+const play = () => {
+  show(error, false);
+  // play() aspetta da solo i dati: nessun secondo tocco se il video non è pronto.
+  video.play().catch((err) => {
+    if (err.name !== 'AbortError') showError();
+  });
+};
+
+video.addEventListener('waiting', () => show(status, true));
+video.addEventListener('playing', () => {
+  show(status, false);
+  show(again, false);
+});
+video.addEventListener('error', showError);
+video.addEventListener('ended', () => {
+  show(again, true);
+  again.focus();
+});
+
+open.addEventListener('click', () => {
+  if (open.disabled) return;
+  open.disabled = true;
+  body.classList.add('is-opening');
+  // Chrome per Android tiene valida l'interazione dell'utente: l'audio può partire dopo l'animazione del coperchio.
+  setTimeout(() => {
+    body.classList.add('is-playing');
+    if (video.error) {
+      showError();
+      return;
+    }
+    show(status, video.readyState < 3);
+    play();
+  }, 500);
+});
+
+retry.addEventListener('click', () => {
+  show(status, true);
+  video.load();
+  play();
+});
+
+again.addEventListener('click', () => {
+  video.currentTime = 0;
+  play();
+});
+</script>
+</body>
+</html>
