@@ -12,7 +12,7 @@ const RAGGI = 16;
 
 export const festa = {
   id: 'festa',
-  duration: 13,
+  duration: 12,
   create: (group, { famiglia, width, height, idPrefix }) => {
     el('rect', { width, height, fill: P.peach }, group);
     const raggi = el('g', {}, group);

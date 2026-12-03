@@ -18,7 +18,7 @@ const strato = (group, count, { seed, yMin, yMax, scala, velocita, spazio, color
 
 export const volo = {
   id: 'volo',
-  duration: 10,
+  duration: 12,
   create: (group, { famiglia, width, height }) => {
     BANDE.forEach((fill, i) => el('rect', { y: i * 300, width, height: height - i * 300, fill, filter: PAPER_SHADOW }, group));
     const nuvole = [
@@ -46,7 +46,7 @@ export const volo = {
       });
       mare.forEach((onda) => onda.aggiorna(t));
       const entra = ease(progress(t, 0, 2.2));
-      const esce = ease(progress(t, 7.8, 10));
+      const esce = ease(progress(t, 9.8, 12));
       const x = lerp(-600, 540, entra) + lerp(0, 1200, esce);
       set(aereo, { transform: `translate(${x}, ${940 + Math.sin(t * 3) * 30 + jitter('aereo', t, 4)}) rotate(${-6 + Math.sin(t * 2) * 4 - esce * 8})` });
     };

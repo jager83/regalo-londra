@@ -124,4 +124,4 @@ Il controllo visivo avviene con il provino e l'anteprima. La prova finale si fa 
 
 ## Open Questions
 
-- Istanti esatti di inizio e fine del taglio, e collocazione del secondo ritornello: si decidono ascoltando l'MP3, senza cambiare specs né struttura.
+- Deciso con Roberto: taglio da 0:00 a 1:50, il secondo ritornello parte a 1:05 e lì comincia `londra-scorre` (apertura 14, valigia 14, volo 12, pop-up 25, scorre 25, festa 12, biglietto 8).

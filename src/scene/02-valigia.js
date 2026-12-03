@@ -38,15 +38,15 @@ const bombetta = (node) => {
 };
 
 const LANCI = [
-  { disegna: ombrello, at: 1, da: POSTI[0] },
-  { disegna: teiera, at: 3, da: POSTI[1] },
-  { disegna: mappa, at: 5, da: POSTI[0] },
-  { disegna: bombetta, at: 7, da: POSTI[1] },
+  { disegna: ombrello, at: 1.5, da: POSTI[0] },
+  { disegna: teiera, at: 4, da: POSTI[1] },
+  { disegna: mappa, at: 6.5, da: POSTI[0] },
+  { disegna: bombetta, at: 9, da: POSTI[1] },
 ];
 
 export const valigia = {
   id: 'valigia',
-  duration: 12,
+  duration: 14,
   create: (group, { famiglia, width, height, idPrefix }) => {
     el('rect', { width, height, fill: P.sky }, group);
     for (let x = 0; x < width; x += 90) el('rect', { x, width: 40, height: 1550, fill: P.peach }, group);
@@ -64,9 +64,9 @@ export const valigia = {
     davanti.append(persone[2].node, persone[3].node);
 
     return (t) => {
-      const trema = t >= 9.5 && t < 11 ? 8 : 1;
+      const trema = t >= 11 && t < 12.5 ? 8 : 1;
       set(corpo, { transform: `translate(${VALIGIA.x + jitter('valigia-x', t, trema)}, ${VALIGIA.y + jitter('valigia-y', t, trema)})` });
-      const chiusura = ease(progress(t, 9, 10.5));
+      const chiusura = ease(progress(t, 10.5, 12));
       set(coperchio, { transform: `translate(0, -300) scale(1, ${lerp(-1, 1, chiusura)})` });
       volanti.forEach((volante) => {
         const p = progress(t, volante.at, volante.at + 1.2);
@@ -78,10 +78,10 @@ export const valigia = {
         const lancia = LANCI.some((lancio) => lancio.da === POSTI[i] && t >= lancio.at - 0.3 && t < lancio.at + 0.3);
         const saluto = Math.sin(t * 8 + i) * 20;
         let posa = { y: 0 };
-        if (t >= 10.5) posa = { bracioSx: 10, bracioDx: -150 + saluto, y: 0 };
+        if (t >= 12) posa = { bracioSx: 10, bracioDx: -150 + saluto, y: 0 };
         else if (i === 0) posa = { bracioDx: lancia ? -130 : -10, y: 0 };
         else if (i === 1) posa = { bracioSx: lancia ? 130 : 10, y: 0 };
-        else if (t < 9) posa = { bracioSx: 140, bracioDx: -140, y: jump(t, i, 60) };
+        else if (t < 10.5) posa = { bracioSx: 140, bracioDx: -140, y: jump(t, i, 60) };
         persona.pose({ ...posa, x: POSTI[i], y: SUOLI[i] + posa.y }, t);
       });
     };

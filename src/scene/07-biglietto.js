@@ -8,7 +8,7 @@ const NAVY = P.navy;
 
 export const biglietto = {
   id: 'biglietto',
-  duration: 15,
+  duration: 8,
   create: (group, { famiglia, width, height }) => {
     el('rect', { width, height, fill: P.coral }, group);
     for (let y = 0; y < height; y += 80) {
@@ -51,7 +51,7 @@ export const biglietto = {
       const entra = ease(progress(t, 0, 2));
       const y = lerp(height + 700, height / 2, entra);
       set(pass, { transform: `translate(${width / 2 + jitter('pass-x', t, 3)}, ${y}) rotate(${lerp(8, -2, entra) + jitter('pass-r', t, 0.6)})` });
-      const timbro = progress(t, 5, 5.5);
+      const timbro = progress(t, 4, 4.5);
       set(stamp, { transform: `translate(40, 525) rotate(-8) scale(${lerp(2.2, 1, timbro)})`, opacity: timbro > 0 ? 1 : 0 });
     };
   },

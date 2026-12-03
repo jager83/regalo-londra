@@ -28,7 +28,7 @@ const albero = (group, x, scala) => {
 
 export const apertura = {
   id: 'apertura',
-  duration: 12,
+  duration: 14,
   create: (group, { famiglia, width, height, idPrefix }) => {
     el('rect', { width, height, fill: P.sky }, group);
     const sun = sole(group);
@@ -55,10 +55,10 @@ export const apertura = {
         });
       });
       persone.forEach((persona, i) => {
-        const arrivo = ease(progress(t, 3 + i * 0.3, 8));
+        const arrivo = ease(progress(t, 4 + i * 0.3, 10));
         const x = lerp(1300 + i * 120, ARRIVO[i], arrivo);
         const saluto = Math.sin(t * 8 + i) * 20;
-        const salta = t > 9 && i >= 2;
+        const salta = t > 11 && i >= 2;
         const posa = arrivo < 1 ? walk(t, i) : { bracioSx: 10, bracioDx: -150 + saluto, y: salta ? jump(t, i, 50) : 0 };
         persona.pose({ ...posa, x, y: PRATO + 60 + posa.y }, t);
       });
