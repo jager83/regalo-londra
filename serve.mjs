@@ -9,6 +9,11 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const docs = args.includes('--docs');
 const lan = args.includes('--lan');
+// In rete si serve solo docs/: la radice contiene foto, MP3 e .git.
+if (lan && !docs) {
+  console.error('✖ --lan si usa solo con --docs: node serve.mjs --docs --lan');
+  process.exit(1);
+}
 const config = JSON.parse(await readFile(join(ROOT, 'config.json'), 'utf8'));
 
 const lanAddress = () => Object.values(networkInterfaces())
