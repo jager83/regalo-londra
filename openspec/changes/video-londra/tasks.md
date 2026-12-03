@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** un MP4 verticale di circa 1:45 in stile paper-cut a passo uno con la famiglia e London Calling, servito da una pagina regalo su GitHub Pages aperta da un QR.
+**Goal:** un MP4 verticale di circa 1:55 in stile paper-cut a passo uno con la famiglia e London Calling, servito da una pagina regalo su GitHub Pages aperta da un QR.
 
 **Architecture:** l'animazione è SVG costruito una volta e aggiornato da una funzione pura `render(t)`. Una timeline sceglie la scena e le passa il tempo locale già arrotondato al passo uno. `render.mjs` apre l'anteprima in Puppeteer, fotografa ogni fotogramma e con ffmpeg compone l'MP4 con l'estratto audio. La pagina in `docs/<slug>/` mostra solo l'MP4.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Fotogramma 1080×1920, 30 fps; durata totale tra 100 e 110 s; Londra (`londra-popup` + `londra-scorre`) almeno il 40% del totale.
+- Fotogramma 1080×1920, 30 fps; durata totale tra 100 e 115 s; Londra (`londra-popup` + `londra-scorre`) almeno il 40% del totale.
 - Ordine scene: `apertura`, `valigia`, `volo`, `londra-popup`, `londra-scorre`, `festa`, `biglietto`.
 - Pose a 12 al secondo: le scene ricevono solo tempo già passato da `step()`. Niente `Math.random()` né `Date.now()` nel codice dell'animazione.
 - Altezze: Roberto 1, Lorella 0.92, Giulia 0.72, Silvia 0.58. Colori: Roberto `#1d3557` (blu navy), Lorella `#c1121f` (rosso), Giulia `#8ecae6` (azzurro), Silvia `#ffafcc` (rosa).
@@ -2463,7 +2463,7 @@ Run: `git rm src/scene/cartello.js` e togliere da `src/scene/index.js` la riga `
 
 - [x] 15.3 Taglio audio insieme a Roberto. Si ascolta l'MP3 in `private/london-calling.mp3`, si fissano `audio.inizio` e `audio.fine` in `config.json` e, se serve, si spostano le durate delle scene per far cadere `londra-popup` sul primo ritornello e `londra-scorre` sul secondo. Verifica: `npm test` PASS (totale e quota di Londra ancora rispettati); in anteprima i cambi di scena cadono sugli attacchi musicali concordati.
 
-- [ ] 15.4 Video definitivo. Verifica: `node render.mjs` termina con `Video: …/docs/173035b83cf8/video.mp4 (< 50 MB, 100–110 s)` e senza `⚠`. Se compare l'avviso dei 50 MB, alzare `crf` di 2 e rigenerare.
+- [ ] 15.4 Video definitivo. Verifica: `node render.mjs` termina con `Video: …/docs/173035b83cf8/video.mp4 (< 50 MB, 100–115 s)` e senza `⚠`. Se compare l'avviso dei 50 MB, alzare `crf` di 2 e rigenerare.
 
 - [ ] 15.5 Prova su Android in rete di casa. Verifica: con `node serve.mjs --docs --lan`, dal telefono all'indirizzo stampato si vede l'ingresso, il tocco fa partire il video con l'audio, il biglietto resta a fine video e «Riguarda» riparte. Anche col telefono girato in orizzontale il video è tutto visibile.
 

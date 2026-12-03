@@ -1,5 +1,6 @@
 // Anteprima in tempo reale con audio tagliato; in modalità ?cattura solo lo stage.
 import './main.js';
+import { clamp01 } from './lib/stopmotion.js';
 
 const cattura = new URLSearchParams(location.search).has('cattura');
 document.body.classList.toggle('is-cattura', cattura);
@@ -48,6 +49,8 @@ const setupPreview = async () => {
       audio.pause();
       return;
     }
+    // Stesse sfumate del video generato (afade in render.mjs).
+    audio.volume = Math.min(clamp01(t / config.audio.fadeIn), clamp01((total - t) / config.audio.fadeOut));
     show(t);
     requestAnimationFrame(tick);
   };

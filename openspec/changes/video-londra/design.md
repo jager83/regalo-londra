@@ -99,7 +99,7 @@ out/              PNG temporanei, scene, provino, in .gitignore
 ### D9. Test
 
 `node --test`, senza browser:
-- timeline continua, ordine delle scene, durata totale tra 100 e 110 s, Londra ad almeno il 40%;
+- timeline continua, ordine delle scene, durata totale tra 100 e 115 s, Londra ad almeno il 40%;
 - `step` e `jitter` deterministici e tenuti dentro il passo;
 - validazione del taglio audio e dei file mancanti (funzioni pure estratte da `render.mjs`).
 
@@ -124,4 +124,4 @@ Il controllo visivo avviene con il provino e l'anteprima. La prova finale si fa 
 
 ## Open Questions
 
-- Deciso con Roberto: taglio da 0:00 a 1:50, il secondo ritornello parte a 1:05 e lì comincia `londra-scorre` (apertura 14, valigia 14, volo 12, pop-up 25, scorre 25, festa 12, biglietto 8).
+- Deciso con Roberto: taglio da 0:00 a 1:55 con sfumata finale di 6 s, il secondo ritornello parte a 1:05 e lì comincia `londra-scorre` (apertura 14, valigia 14, volo 12, pop-up 25, scorre 25, festa 12, biglietto 13).

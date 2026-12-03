@@ -7,8 +7,8 @@
   "audio": {
     "file": "private/01 London Calling.m4a",
     "inizio": 0,
-    "fine": 110,
+    "fine": 115,
     "fadeIn": 0.5,
-    "fadeOut": 3
+    "fadeOut": 6
   }
 }

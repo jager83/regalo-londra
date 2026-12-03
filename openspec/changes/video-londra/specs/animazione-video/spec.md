@@ -6,7 +6,7 @@ Definisce contenuto e resa dell'animazione paper-cut del regalo: scene, sagome d
 
 ### Requirement: Formato e durata
 
-L'animazione SHALL essere verticale 1080×1920 a 30 fotogrammi al secondo e durare tra 1:40 e 1:50.
+L'animazione SHALL essere verticale 1080×1920 a 30 fotogrammi al secondo e durare tra 1:40 e 1:55.
 
 #### Scenario: Formato del fotogramma
 - **WHEN** si genera un qualsiasi fotogramma
@@ -14,7 +14,7 @@ L'animazione SHALL essere verticale 1080×1920 a 30 fotogrammi al secondo e dura
 
 #### Scenario: Durata totale
 - **WHEN** si somma la durata di tutte le scene
-- **THEN** il totale è compreso tra 100 e 110 secondi
+- **THEN** il totale è compreso tra 100 e 115 secondi
 
 ### Requirement: Sequenza delle scene
 

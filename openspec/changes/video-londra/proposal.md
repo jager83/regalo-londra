@@ -1,10 +1,10 @@
 ## Why
 
-Il 12/12/2026 è il compleanno di Lorella e il regalo è un viaggio a Londra nel 2027, non ancora prenotato. Serve un modo di annunciarlo che sia esso stesso un regalo: un video di circa 1:50 sulle note di London Calling (The Clash), in stile paper-cut a passo uno, con la famiglia come sagome di carta con i visi veri, aperto da Lorella con un QR code che porta a una pagina su GitHub Pages.
+Il 12/12/2026 è il compleanno di Lorella e il regalo è un viaggio a Londra nel 2027, non ancora prenotato. Serve un modo di annunciarlo che sia esso stesso un regalo: un video di circa 1:55 sulle note di London Calling (The Clash), in stile paper-cut a passo uno, con la famiglia come sagome di carta con i visi veri, aperto da Lorella con un QR code che porta a una pagina su GitHub Pages.
 
 ## What Changes
 
-- Animazione paper-cut in SVG e JavaScript Vanilla: 7 scene (apertura, valigia, volo, Londra pop-up, Londra che scorre, festa e annuncio, biglietto), circa 1:50, formato verticale 9:16.
+- Animazione paper-cut in SVG e JavaScript Vanilla: 7 scene (apertura, valigia, volo, Londra pop-up, Londra che scorre, festa e annuncio, biglietto), circa 1:55, formato verticale 9:16.
 - Quattro sagome di carta snodate (Roberto, Lorella, Giulia 9 anni, Silvia 5 anni) con il viso preso da foto vere, due espressioni per persona.
 - Movimento "a passo uno": pose tenute per più fotogrammi e un leggero tremolio, come cartoncini spostati a mano.
 - Generazione di un MP4 1080×1920 sincronizzato con un estratto tagliato del brano.
