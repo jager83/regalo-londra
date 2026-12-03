@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprima regalo Londra</title>
+<style>
+/* base */
+body {
+  background: #222;
+  color: #eee;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+/* controlli */
+.controls {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  height: 56px;
+  padding: 0 12px;
+}
+.controls__range {
+  flex: 1;
+}
+/* stage */
+.stage {
+  height: 1920px;
+  transform-origin: 0 0;
+  width: 1080px;
+}
+/* cattura */
+.is-cattura {
+  overflow: hidden;
+}
+.is-cattura .controls {
+  display: none;
+}
+.etichetta {
+  background: #000;
+  color: #fff;
+  font-size: 64px;
+  left: 0;
+  padding: 8px 20px;
+  position: absolute;
+  top: 0;
+}
+</style>
+</head>
+<body>
+<div class="controls">
+  <button type="button" id="play" aria-label="Riproduci o metti in pausa">▶︎</button>
+  <input type="range" class="controls__range" id="tempo" min="0" max="105" step="0.01" value="0" aria-label="Tempo">
+  <output id="ora" for="tempo">0.00 s</output>
+</div>
+<div class="stage" id="stage"></div>
+<div class="etichetta" id="etichetta" hidden></div>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="./anteprima.js"></script>
+</body>
+</html>
