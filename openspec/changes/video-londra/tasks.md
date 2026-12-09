@@ -2488,7 +2488,7 @@ gh api -X POST repos/jager83/regalo-londra/pages -f "source[branch]=main" -f "so
 gh api repos/jager83/regalo-londra/pages --jq .status
 ```
 
-- [ ] 16.3 Generare il QR. Verifica: `out/qr.svg` esiste e, inquadrato da un Android con la Wi-Fi spenta (rete mobile), apre `https://jager83.github.io/regalo-londra/173035b83cf8/`, dove il video parte con l'audio. La radice `https://jager83.github.io/regalo-londra/` mostra solo «Niente da vedere qui.».
+- [x] 16.3 Generare il QR. Verifica: `out/qr.svg` esiste e, inquadrato da un Android con la Wi-Fi spenta (rete mobile), apre `https://jager83.github.io/regalo-londra/173035b83cf8/`, dove il video parte con l'audio. La radice `https://jager83.github.io/regalo-londra/` mostra solo «Niente da vedere qui.».
 
 ```bash
 npx --yes qrcode -t svg -o out/qr.svg "https://jager83.github.io/regalo-londra/173035b83cf8/"
