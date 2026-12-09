@@ -43,7 +43,7 @@
 **Interfaces:**
 - Produces: `step(t, fps = 12): number`, `hash(text): number`, `rand(seed): number` in [0,1), `jitter(key, tStep, amp): number` in [-amp, amp], `clamp01`, `lerp(a, b, x)`, `progress(t, from, to)`, `ease(x)`, `pop(t, at, dur = 0.5)` (0 prima, 1 dopo, rimbalzo in mezzo), `wrap(value, length, offset = 0)`.
 
-- [ ] 1.1 Creare `package.json`, `config.json` e `src/famiglia.json`, poi installare Puppeteer. Verifica: `npm ls puppeteer` mostra la versione installata.
+- [x] 1.1 Creare `package.json`, `config.json` e `src/famiglia.json`, poi installare Puppeteer. Verifica: `npm ls puppeteer` mostra la versione installata.
 
 `package.json`:
 ```json
@@ -90,7 +90,7 @@
 
 Run: `npm install --save-dev puppeteer && npm ls puppeteer`
 
-- [ ] 1.2 Scrivere i test che falliscono. Verifica: `npm test` fallisce con `Cannot find module '../src/lib/stopmotion.js'`.
+- [x] 1.2 Scrivere i test che falliscono. Verifica: `npm test` fallisce con `Cannot find module '../src/lib/stopmotion.js'`.
 
 `test/stopmotion.test.mjs`:
 ```js
@@ -171,7 +171,7 @@ test('nessun file privato è tracciato', () => {
 Run: `npm test`
 Expected: FAIL su `stopmotion.test.mjs` (modulo assente), PASS su `repo.test.mjs`.
 
-- [ ] 1.3 Implementare `src/lib/stopmotion.js`. Verifica: `npm test` tutto PASS.
+- [x] 1.3 Implementare `src/lib/stopmotion.js`. Verifica: `npm test` tutto PASS.
 
 ```js
 // Tempo a passo uno e rumore deterministico: usati da browser e Node.
@@ -221,7 +221,7 @@ export const wrap = (value, length, offset = 0) => (((value % length) + length) 
 Run: `npm test`
 Expected: PASS
 
-- [ ] 1.4 Commit. Verifica: `git log --oneline -1` mostra il commit.
+- [x] 1.4 Commit. Verifica: `git log --oneline -1` mostra il commit.
 
 ```bash
 git add package.json package-lock.json config.json src/famiglia.json src/lib/stopmotion.js test/
@@ -238,7 +238,7 @@ git commit -m "Base del progetto e funzioni del passo uno" -m "Co-Authored-By: C
 - Consumes: niente.
 - Produces: `createTimeline(scenes)` con `scenes: Array<{ id: string, duration: number, create: Function }>`. Restituisce `{ scenes: Array<{ id, duration, create, start }>, total: number, at(t): { scene, local } }`. `at` limita `t` a `[0, total)`. Lancia `Error` se una durata non è un numero positivo.
 
-- [ ] 2.1 Scrivere i test che falliscono. Verifica: `npm test` fallisce su `timeline.test.mjs`.
+- [x] 2.1 Scrivere i test che falliscono. Verifica: `npm test` fallisce su `timeline.test.mjs`.
 
 ```js
 import { test } from 'node:test';
@@ -276,7 +276,7 @@ test('durata non valida', () => {
 Run: `npm test`
 Expected: FAIL (`Cannot find module`).
 
-- [ ] 2.2 Implementare `src/lib/timeline.js`. Verifica: `npm test` PASS.
+- [x] 2.2 Implementare `src/lib/timeline.js`. Verifica: `npm test` PASS.
 
 ```js
 // Timeline: sceglie la scena per l'istante t e calcola il tempo locale.
@@ -306,7 +306,7 @@ export const createTimeline = (scenes) => {
 Run: `npm test`
 Expected: PASS
 
-- [ ] 2.3 Commit. Verifica: `git log --oneline -1`.
+- [x] 2.3 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/lib/timeline.js test/timeline.test.mjs
@@ -328,7 +328,7 @@ git commit -m "Timeline delle scene" -m "Co-Authored-By: Claude Opus 5.5 <norepl
   - Una persona arricchita (preparata in `main.js`, task 5) è l'oggetto di `famiglia.json` più `dims1` e `dims2`: `{ src, w, h } | null`.
   - Posa: `{ x, y, s, rot, testa, bracioSx, bracioDx, gambaSx, gambaDx, viso }`, in gradi. Origine ai piedi. Braccio sinistro verso l'esterno = angolo positivo, braccio destro verso l'esterno = negativo, braccio alzato circa ±150.
 
-- [ ] 3.1 Scrivere i test che falliscono, per le parti pure e per i dati della famiglia. Verifica: `npm test` fallisce su `puppet.test.mjs`.
+- [x] 3.1 Scrivere i test che falliscono, per le parti pure e per i dati della famiglia. Verifica: `npm test` fallisce su `puppet.test.mjs`.
 
 `test/puppet.test.mjs`:
 ```js
@@ -386,7 +386,7 @@ test('ordine, altezze e colori come da spec', () => {
 Run: `npm test`
 Expected: FAIL su `puppet.test.mjs` (modulo assente), PASS su `famiglia.test.mjs`.
 
-- [ ] 3.2 Implementare `src/lib/svg.js` e `src/lib/paper.js`. Verifica: `node -e "import('./src/lib/paper.js')"` termina senza errori.
+- [x] 3.2 Implementare `src/lib/svg.js` e `src/lib/paper.js`. Verifica: `node -e "import('./src/lib/paper.js')"` termina senza errori.
 
 `src/lib/svg.js`:
 ```js
@@ -471,7 +471,7 @@ export const paperLabel = (parent, content, { size = 64, fill = '#fffaf0', color
 Run: `node -e "import('./src/lib/paper.js').then(() => console.log('ok'))"`
 Expected: `ok`
 
-- [ ] 3.3 Implementare `src/lib/puppet.js`. Verifica: `npm test` PASS.
+- [x] 3.3 Implementare `src/lib/puppet.js`. Verifica: `npm test` PASS.
 
 ```js
 // Sagome di carta snodate con viso fotografico.
@@ -601,7 +601,7 @@ export const createFamily = (parent, { famiglia, idPrefix }) => famiglia.map((pe
 Run: `npm test`
 Expected: PASS
 
-- [ ] 3.4 Commit. Verifica: `git log --oneline -1`.
+- [x] 3.4 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/lib/svg.js src/lib/paper.js src/lib/puppet.js test/puppet.test.mjs test/famiglia.test.mjs
@@ -623,7 +623,7 @@ git commit -m "Sagome snodate, visi e stile carta" -m "Co-Authored-By: Claude Op
     - `audioPlan(audio, from, duration, withFades): { start, length, filter } | null`;
     - `frameTimes({ from, duration, fps, provino }): number[]`.
 
-- [ ] 4.1 Scrivere i test che falliscono. Verifica: `npm test` fallisce sui due file nuovi.
+- [x] 4.1 Scrivere i test che falliscono. Verifica: `npm test` fallisce sui due file nuovi.
 
 `test/render-utils.test.mjs`:
 ```js
@@ -726,7 +726,7 @@ test('file mancante: 404', async () => {
 Run: `npm test`
 Expected: FAIL (moduli assenti).
 
-- [ ] 4.2 Implementare `src/lib/render-utils.mjs`. Verifica: `node --test test/render-utils.test.mjs` PASS.
+- [x] 4.2 Implementare `src/lib/render-utils.mjs`. Verifica: `node --test test/render-utils.test.mjs` PASS.
 
 ```js
 // Funzioni pure della generazione: controlli, taglio audio, tempi dei fotogrammi.
@@ -766,7 +766,7 @@ export const frameTimes = ({ from, duration, fps, provino }) => (provino
 Run: `node --test test/render-utils.test.mjs`
 Expected: PASS
 
-- [ ] 4.3 Implementare `src/lib/server.mjs`. Verifica: `node --test test/server.test.mjs` PASS.
+- [x] 4.3 Implementare `src/lib/server.mjs`. Verifica: `node --test test/server.test.mjs` PASS.
 
 ```js
 // Server statico minimo per anteprima, cattura e prova dal telefono. Supporta Range per i video.
@@ -852,7 +852,7 @@ export const startServer = ({ root, host = '127.0.0.1', port = 0 }) => new Promi
 Run: `node --test test/server.test.mjs`
 Expected: PASS
 
-- [ ] 4.4 Creare `serve.mjs` (anteprima, o `docs` per il telefono). Verifica: `node serve.mjs` stampa l'indirizzo dell'anteprima; `Ctrl+C` lo chiude.
+- [x] 4.4 Creare `serve.mjs` (anteprima, o `docs` per il telefono). Verifica: `node serve.mjs` stampa l'indirizzo dell'anteprima; `Ctrl+C` lo chiude.
 
 ```js
 // Avvio: node serve.mjs (anteprima) | node serve.mjs --docs --lan (pagina regalo dal telefono).
@@ -880,7 +880,7 @@ console.log(docs ? `Pagina regalo: ${base}/${config.slug}/` : `Anteprima: ${base
 Run: `node serve.mjs`
 Expected: `Anteprima: http://127.0.0.1:4173/src/anteprima.html`
 
-- [ ] 4.5 Commit. Verifica: `npm test` PASS e `git log --oneline -1`.
+- [x] 4.5 Commit. Verifica: `npm test` PASS e `git log --oneline -1`.
 
 ```bash
 git add src/lib/server.mjs src/lib/render-utils.mjs serve.mjs test/server.test.mjs test/render-utils.test.mjs
@@ -901,7 +901,7 @@ git commit -m "Server locale e funzioni pure della generazione" -m "Co-Authored-
   - Nel browser: `window.ready: Promise`, `window.render(t): string` (restituisce l'id della scena), `window.timeline: { total, scenes: [{ id, start, duration }] }`, `window.setEtichetta(label | null)`.
   - Le scene ricevono solo `step(local)`, quindi i fotogrammi nello stesso passo sono identici per costruzione.
 
-- [ ] 5.1 Scrivere il test che fallisce. Verifica: `npm test` fallisce su `scene.test.mjs`.
+- [x] 5.1 Scrivere il test che fallisce. Verifica: `npm test` fallisce su `scene.test.mjs`.
 
 ```js
 import { test } from 'node:test';
@@ -929,7 +929,7 @@ test('Londra almeno il 40%', () => {
 Run: `npm test`
 Expected: FAIL (`Cannot find module '../src/scene/index.js'`).
 
-- [ ] 5.2 Creare `cartello.js` e `index.js`. Verifica: `npm test` PASS.
+- [x] 5.2 Creare `cartello.js` e `index.js`. Verifica: `npm test` PASS.
 
 `src/scene/cartello.js`:
 ```js
@@ -972,7 +972,7 @@ export const LONDRA = ['londra-popup', 'londra-scorre'];
 Run: `npm test`
 Expected: PASS
 
-- [ ] 5.3 Creare `src/main.js`, `src/anteprima.html` e `src/anteprima.js`. Verifica: con `node serve.mjs`, `http://127.0.0.1:4173/src/anteprima.html` mostra i cartelli; ▶︎ li fa scorrere (muto se l'MP3 manca); la barra porta al secondo scelto; la console è senza errori.
+- [x] 5.3 Creare `src/main.js`, `src/anteprima.html` e `src/anteprima.js`. Verifica: con `node serve.mjs`, `http://127.0.0.1:4173/src/anteprima.html` mostra i cartelli; ▶︎ li fa scorrere (muto se l'MP3 manca); la barra porta al secondo scelto; la console è senza errori.
 
 `src/main.js`:
 ```js
@@ -1190,7 +1190,7 @@ if (!cattura) await setupPreview();
 Run: `node serve.mjs` e apri l'indirizzo stampato.
 Expected: cartelli che cambiano agli istanti 0, 12, 24, 34, 52, 77, 90.
 
-- [ ] 5.4 Commit. Verifica: `npm test` PASS e `git log --oneline -1`.
+- [x] 5.4 Commit. Verifica: `npm test` PASS e `git log --oneline -1`.
 
 ```bash
 git add src/scene/ src/main.js src/anteprima.html src/anteprima.js test/scene.test.mjs
@@ -1210,7 +1210,7 @@ git commit -m "Scene provvisorie, stage e anteprima" -m "Co-Authored-By: Claude 
   - `--provino`: scrive `out/provino.png`.
   - `--config <file>`: usa un'altra configurazione.
 
-- [ ] 6.1 Implementare `render.mjs`. Verifica: `node render.mjs --scena inesistente` esce con codice 1 e `✖` (dopo `brew install ffmpeg`).
+- [x] 6.1 Implementare `render.mjs`. Verifica: `node render.mjs --scena inesistente` esce con codice 1 e `✖` (dopo `brew install ffmpeg`).
 
 ```js
 // Generazione: node render.mjs [--scena <id>] [--provino] [--config <file>]
@@ -1340,7 +1340,7 @@ main().catch((error) => {
 Run: `brew install ffmpeg` (se manca), poi `node render.mjs --provino --scena inesistente; echo "codice $?"`
 Expected: `✖ Scena sconosciuta: inesistente. Scene: apertura, …` e `codice 1`.
 
-- [ ] 6.2 Provare provino, controlli e scena con audio finto. Verifica: `out/provino.png` ha 105 riquadri numerati; senza foto la generazione si ferma nominando la persona; `out/scena-biglietto.mp4` dura 15 s ed è 1080×1920 con audio.
+- [x] 6.2 Provare provino, controlli e scena con audio finto. Verifica: `out/provino.png` ha 105 riquadri numerati; senza foto la generazione si ferma nominando la persona; `out/scena-biglietto.mp4` dura 15 s ed è 1080×1920 con audio.
 
 Run:
 ```bash
@@ -1356,7 +1356,7 @@ ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -o
 Expected: ultimo comando con `video|width=1080|height=1920`, `audio` e `duration=15.0…`.
 Le foto `testsrc2` in `private/foto/` sono provvisorie (`-n` non sovrascrive foto vere già presenti): si sostituiscono in 15.2.
 
-- [ ] 6.3 Commit. Verifica: `git status` non mostra `private/` né `out/`.
+- [x] 6.3 Commit. Verifica: `git status` non mostra `private/` né `out/`.
 
 ```bash
 git add render.mjs
@@ -1373,7 +1373,7 @@ git commit -m "Generazione di MP4, scena singola e provino" -m "Co-Authored-By: 
 - Consumes: `startServer`. In `docs/<slug>/`: `video.mp4` e `poster.jpg` da `render.mjs`.
 - Produces: pagina con `#open`, `#video`, `#status`, `#error`, `#retry`, `#again`, e le classi `is-opening` e `is-playing` su `body`.
 
-- [ ] 7.1 Scrivere il test che fallisce (richiede ffmpeg per un video di prova da 2 s). Verifica: `node --test test/pagina.test.mjs` fallisce con `ENOENT` su `docs/173035b83cf8/index.html`.
+- [x] 7.1 Scrivere il test che fallisce (richiede ffmpeg per un video di prova da 2 s). Verifica: `node --test test/pagina.test.mjs` fallisce con `ENOENT` su `docs/173035b83cf8/index.html`.
 
 ```js
 import { test, before, after } from 'node:test';
@@ -1482,7 +1482,7 @@ test('la radice del sito non porta alla pagina', async () => {
 Run: `node --test test/pagina.test.mjs`
 Expected: FAIL (`ENOENT`).
 
-- [ ] 7.2 Creare `docs/173035b83cf8/index.html`. Verifica: `node --test test/pagina.test.mjs` passa tranne il test sulla radice.
+- [x] 7.2 Creare `docs/173035b83cf8/index.html`. Verifica: `node --test test/pagina.test.mjs` passa tranne il test sulla radice.
 
 ```html
 <!DOCTYPE html>
@@ -1686,7 +1686,7 @@ again.addEventListener('click', () => {
 Run: `node --test test/pagina.test.mjs`
 Expected: PASS i primi quattro, FAIL `la radice del sito…` (`ENOENT`).
 
-- [ ] 7.3 Creare la radice neutra e `.nojekyll`. Verifica: `npm test` PASS.
+- [x] 7.3 Creare la radice neutra e `.nojekyll`. Verifica: `npm test` PASS.
 
 `docs/index.html`:
 ```html
@@ -1706,7 +1706,7 @@ Expected: PASS i primi quattro, FAIL `la radice del sito…` (`ENOENT`).
 Run: `touch docs/.nojekyll && npm test`
 Expected: PASS
 
-- [ ] 7.4 Commit. Verifica: `git log --oneline -1`.
+- [x] 7.4 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add docs/ test/pagina.test.mjs
@@ -1723,7 +1723,7 @@ git commit -m "Pagina regalo con ingresso, video, errore e Riguarda" -m "Co-Auth
 - Consumes: `el`, `set`, `text`, `FONT`, `PAPER_SHADOW`, `ease`, `jitter`, `lerp`, `progress`, `rand`, `createFaceBadge`.
 - Produces: `biglietto` (contratto di scena, `duration: 15`).
 
-- [ ] 8.1 Creare la scena. Verifica: in anteprima, dal secondo 90, la carta d'imbarco entra dal basso; a 95 arriva il timbro; nell'ultimo fotogramma si leggono i quattro nomi con il viso, «LONDON» e «quando vuoi tu».
+- [x] 8.1 Creare la scena. Verifica: in anteprima, dal secondo 90, la carta d'imbarco entra dal basso; a 95 arriva il timbro; nell'ultimo fotogramma si leggono i quattro nomi con il viso, «LONDON» e «quando vuoi tu».
 
 ```js
 // Scena 7: carta d'imbarco con i quattro passeggeri, resta fino all'ultimo fotogramma.
@@ -1788,11 +1788,11 @@ In `src/scene/index.js` aggiungere `import { biglietto } from './07-biglietto.js
 Run: `npm test && node serve.mjs`
 Expected: test PASS; anteprima come descritto.
 
-- [ ] 8.2 Provino della scena. Verifica: in `out/scena-biglietto.mp4` testo nitido, niente tagliato ai bordi, scatti visibili.
+- [x] 8.2 Provino della scena. Verifica: in `out/scena-biglietto.mp4` testo nitido, niente tagliato ai bordi, scatti visibili.
 
 Run: `node render.mjs --config out/prova/config.json --scena biglietto && open out/scena-biglietto.mp4`
 
-- [ ] 8.3 Commit. Verifica: `git log --oneline -1`.
+- [x] 8.3 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/scene/07-biglietto.js src/scene/index.js
@@ -1808,7 +1808,7 @@ git commit -m "Scena del biglietto" -m "Co-Authored-By: Claude Opus 5.5 <noreply
 **Interfaces:**
 - Produces: `bigBen(parent): { node }`, disegnato con la base in y = 0 e centrato in x = 0. Tutti i monumenti di `londra.js` seguono questa forma e restituiscono `{ node, ...extra }`. Esporta anche `festa` (`duration: 13`).
 
-- [ ] 9.1 Creare `src/lib/londra.js` con `bigBen`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(typeof m.bigBen))"` stampa `function`.
+- [x] 9.1 Creare `src/lib/londra.js` con `bigBen`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(typeof m.bigBen))"` stampa `function`.
 
 ```js
 // Monumenti di Londra in carta: base in y = 0, centro in x = 0, restituiscono { node, ...extra }.
@@ -1831,7 +1831,7 @@ export const bigBen = (parent) => {
 };
 ```
 
-- [ ] 9.2 Creare `src/scene/06-festa.js` e collegarla in `index.js`. Verifica: in anteprima dal secondo 77 le sagome saltano davanti al Big Ben con il secondo viso (o il primo se manca); a 78 compare «Buon compleanno Lorella!», a 80.5 «Nel 2027 si va a Londra»; cadono coriandoli; nessuna scritta esce dai bordi.
+- [x] 9.2 Creare `src/scene/06-festa.js` e collegarla in `index.js`. Verifica: in anteprima dal secondo 77 le sagome saltano davanti al Big Ben con il secondo viso (o il primo se manca); a 78 compare «Buon compleanno Lorella!», a 80.5 «Nel 2027 si va a Londra»; cadono coriandoli; nessuna scritta esce dai bordi.
 
 ```js
 // Scena 6: festa davanti al Big Ben, coriandoli e annuncio del viaggio.
@@ -1884,7 +1884,7 @@ In `src/scene/index.js` aggiungere `import { festa } from './06-festa.js';` e so
 Run: `npm test && node render.mjs --config out/prova/config.json --scena festa && open out/scena-festa.mp4`
 Expected: test PASS; video come descritto.
 
-- [ ] 9.3 Commit. Verifica: `git log --oneline -1`.
+- [x] 9.3 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/lib/londra.js src/scene/06-festa.js src/scene/index.js
@@ -1901,7 +1901,7 @@ git commit -m "Scena della festa con annuncio e Big Ben" -m "Co-Authored-By: Cla
 **Interfaces:**
 - Produces: `bus(parent): { node }`, `cabina(parent): { node }`, `towerBridge(parent): { node, alza(x: 0..1) }`, `londraPopup` (`duration: 18`).
 
-- [ ] 10.1 Aggiungere i monumenti a `src/lib/londra.js`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(Object.keys(m).join()))"` stampa `bigBen,bus,cabina,towerBridge`.
+- [x] 10.1 Aggiungere i monumenti a `src/lib/londra.js`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(Object.keys(m).join()))"` stampa `bigBen,bus,cabina,towerBridge`.
 
 ```js
 export const bus = (parent) => {
@@ -1951,7 +1951,7 @@ export const towerBridge = (parent) => {
 };
 ```
 
-- [ ] 10.2 Creare `src/scene/04-londra-popup.js` e collegarla. Verifica: in anteprima dal secondo 34 il Big Ben spunta a 35, il bus con i 4 visi entra da destra tra 38 e 40.5, la cabina spunta a 40, il Tower Bridge a 42 e si alza tra 45 e 48, «LONDON» compare a 48.5.
+- [x] 10.2 Creare `src/scene/04-londra-popup.js` e collegarla. Verifica: in anteprima dal secondo 34 il Big Ben spunta a 35, il bus con i 4 visi entra da destra tra 38 e 40.5, la cabina spunta a 40, il Tower Bridge a 42 e si alza tra 45 e 48, «LONDON» compare a 48.5.
 
 ```js
 // Scena 4: Londra si apre come un libro pop-up; la famiglia arriva sul bus.
@@ -1994,7 +1994,7 @@ In `src/scene/index.js` aggiungere `import { londraPopup } from './04-londra-pop
 Run: `npm test && node render.mjs --config out/prova/config.json --scena londra-popup && open out/scena-londra-popup.mp4`
 Expected: test PASS; video come descritto.
 
-- [ ] 10.3 Commit. Verifica: `git log --oneline -1`.
+- [x] 10.3 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/lib/londra.js src/scene/04-londra-popup.js src/scene/index.js
@@ -2012,7 +2012,7 @@ git commit -m "Scena di Londra pop-up" -m "Co-Authored-By: Claude Opus 5.5 <nore
 **Interfaces:**
 - Produces: `londonEye(parent): { node, ruota(deg) }`, `buckingham`, `stPauls` e `taxi` come `{ node }`; `PAUSE`, `tempoInMoto(t)` e `londraScorre` (`duration: 25`) da `05-londra-scorre.js`.
 
-- [ ] 11.1 Scrivere il test che fallisce. Verifica: `npm test` fallisce su `londra-scorre.test.mjs`.
+- [x] 11.1 Scrivere il test che fallisce. Verifica: `npm test` fallisce su `londra-scorre.test.mjs`.
 
 ```js
 import { test } from 'node:test';
@@ -2032,7 +2032,7 @@ test('tempoInMoto si ferma nelle pause per le foto ricordo', () => {
 Run: `npm test`
 Expected: FAIL (`Cannot find module`).
 
-- [ ] 11.2 Aggiungere i monumenti a `src/lib/londra.js`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(Object.keys(m).length))"` stampa `8`.
+- [x] 11.2 Aggiungere i monumenti a `src/lib/londra.js`. Verifica: `node -e "import('./src/lib/londra.js').then(m => console.log(Object.keys(m).length))"` stampa `8`.
 
 ```js
 export const londonEye = (parent) => {
@@ -2090,7 +2090,7 @@ export const taxi = (parent) => {
 };
 ```
 
-- [ ] 11.3 Creare `src/scene/05-londra-scorre.js` e collegarla. Verifica: `npm test` PASS; in anteprima dal secondo 52 tre piani scorrono a velocità diverse, la famiglia cammina; a 60 e 68 tutto si ferma, la famiglia saluta e scatta il flash bianco.
+- [x] 11.3 Creare `src/scene/05-londra-scorre.js` e collegarla. Verifica: `npm test` PASS; in anteprima dal secondo 52 tre piani scorrono a velocità diverse, la famiglia cammina; a 60 e 68 tutto si ferma, la famiglia saluta e scatta il flash bianco.
 
 ```js
 // Scena 5: Londra scorre in parallasse dietro la famiglia; due soste per la foto ricordo.
@@ -2157,7 +2157,7 @@ In `src/scene/index.js` aggiungere `import { londraScorre } from './05-londra-sc
 Run: `npm test && node render.mjs --config out/prova/config.json --scena londra-scorre && open out/scena-londra-scorre.mp4`
 Expected: test PASS; video come descritto, nessun monumento che compare o sparisce di colpo dentro l'inquadratura.
 
-- [ ] 11.4 Commit. Verifica: `git log --oneline -1`.
+- [x] 11.4 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/lib/londra.js src/scene/05-londra-scorre.js src/scene/index.js test/londra-scorre.test.mjs
@@ -2173,7 +2173,7 @@ git commit -m "Scena di Londra che scorre in parallasse" -m "Co-Authored-By: Cla
 **Interfaces:**
 - Produces: `apertura` (`duration: 12`).
 
-- [ ] 12.1 Creare la scena e collegarla. Verifica: in anteprima da 0 a 12 le tessere «Per» e poi «Lorella» si incollano una alla volta, la famiglia entra da destra camminando tra 3 e 8 e si ferma davanti alla casa; Roberto e Lorella salutano, Giulia e Silvia saltano dal secondo 9.
+- [x] 12.1 Creare la scena e collegarla. Verifica: in anteprima da 0 a 12 le tessere «Per» e poi «Lorella» si incollano una alla volta, la famiglia entra da destra camminando tra 3 e 8 e si ferma davanti alla casa; Roberto e Lorella salutano, Giulia e Silvia saltano dal secondo 9.
 
 ```js
 // Scena 1: titolo «Per Lorella» a tessere, casa di carta, la famiglia entra.
@@ -2246,7 +2246,7 @@ In `src/scene/index.js` aggiungere `import { apertura } from './01-apertura.js';
 Run: `npm test && node render.mjs --config out/prova/config.json --scena apertura && open out/scena-apertura.mp4`
 Expected: test PASS; video come descritto.
 
-- [ ] 12.2 Commit. Verifica: `git log --oneline -1`.
+- [x] 12.2 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/scene/01-apertura.js src/scene/index.js
@@ -2262,7 +2262,7 @@ git commit -m "Scena di apertura" -m "Co-Authored-By: Claude Opus 5.5 <noreply@a
 **Interfaces:**
 - Produces: `volo` (`duration: 10`).
 
-- [ ] 13.1 Creare la scena e collegarla. Verifica: in anteprima da 24 a 34 l'aereo di carta con i 4 visi ai finestrini entra da sinistra, ondeggia, esce a destra; nuvole su due piani e onde del mare scorrono.
+- [x] 13.1 Creare la scena e collegarla. Verifica: in anteprima da 24 a 34 l'aereo di carta con i 4 visi ai finestrini entra da sinistra, ondeggia, esce a destra; nuvole su due piani e onde del mare scorrono.
 
 ```js
 // Scena 3: aereo di carta con i visi ai finestrini, nuvole e mare che scorrono.
@@ -2328,7 +2328,7 @@ In `src/scene/index.js` aggiungere `import { volo } from './03-volo.js';` e sost
 Run: `npm test && node render.mjs --config out/prova/config.json --scena volo && open out/scena-volo.mp4`
 Expected: test PASS; video come descritto.
 
-- [ ] 13.2 Commit. Verifica: `git log --oneline -1`.
+- [x] 13.2 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/scene/03-volo.js src/scene/index.js
@@ -2344,7 +2344,7 @@ git commit -m "Scena del volo" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anth
 **Interfaces:**
 - Produces: `valigia` (`duration: 12`).
 
-- [ ] 14.1 Creare la scena e collegarla. Verifica: in anteprima da 12 a 24 ombrello (13), teiera (15), mappa (17) e bombetta (19) volano dalle mani di Roberto e Lorella dentro la valigia; Giulia e Silvia saltano; tra 21 e 22.5 il coperchio si chiude con la valigia che trema, poi tutti salutano.
+- [x] 14.1 Creare la scena e collegarla. Verifica: in anteprima da 12 a 24 ombrello (13), teiera (15), mappa (17) e bombetta (19) volano dalle mani di Roberto e Lorella dentro la valigia; Giulia e Silvia saltano; tra 21 e 22.5 il coperchio si chiude con la valigia che trema, poi tutti salutano.
 
 ```js
 // Scena 2: gli oggetti londinesi volano nella valigia, che si chiude a fatica.
@@ -2439,7 +2439,7 @@ In `src/scene/index.js` aggiungere `import { valigia } from './02-valigia.js';` 
 Run: `npm test && node render.mjs --config out/prova/config.json --scena valigia && open out/scena-valigia.mp4`
 Expected: test PASS; video come descritto.
 
-- [ ] 14.2 Commit. Verifica: `git log --oneline -1`.
+- [x] 14.2 Commit. Verifica: `git log --oneline -1`.
 
 ```bash
 git add src/scene/02-valigia.js src/scene/index.js
@@ -2453,11 +2453,11 @@ git commit -m "Scena della valigia" -m "Co-Authored-By: Claude Opus 5.5 <noreply
 - Modify: `src/scene/index.js`, `config.json`, `src/famiglia.json`, eventualmente le durate nelle scene
 - Output: `docs/173035b83cf8/video.mp4`, `docs/173035b83cf8/poster.jpg`
 
-- [ ] 15.1 Togliere il cartello. Verifica: `grep -r cartello src/` non trova nulla e `npm test` PASS.
+- [x] 15.1 Togliere il cartello. Verifica: `grep -r cartello src/` non trova nulla e `npm test` PASS. Nota: la scena segnaposto `cartello.js` è stata tolta; `grep` trova ora solo la variabile del cartello «Alza il volume» in `01-apertura.js`, che è un'altra cosa.
 
 Run: `git rm src/scene/cartello.js` e togliere da `src/scene/index.js` la riga `import { cartello } from './cartello.js';`.
 
-- [ ] 15.2 Foto vere. Roberto mette in `private/foto/` i file `<id>-1.jpg` e `<id>-2.jpg` (sostituendo quelli di prova); si regolano `centro` e `zoom` (eventualmente `centro2` e `zoom2`) in `src/famiglia.json`. Verifica: nel provino (`node render.mjs --provino && open out/provino.png`) ogni viso è centrato e riempie l'ovale, e nella festa compare la seconda espressione.
+- [x] 15.2 Foto vere. Roberto mette in `private/foto/` i file `<id>-1.jpg` e `<id>-2.jpg` (sostituendo quelli di prova); si regolano `centro` e `zoom` (eventualmente `centro2` e `zoom2`) in `src/famiglia.json`. Verifica: nel provino (`node render.mjs --provino && open out/provino.png`) ogni viso è centrato e riempie l'ovale, e nella festa compare la seconda espressione. Nota: superata dalla 15.2b (visi scontornati, `viso1`/`viso2` al posto di `centro`/`zoom`).
 
 - [x] 15.2b Restyling (feedback di Roberto: stile troppo semplice, visi non scontornati). Stile misto: piani di carta a strati, titoli a lettere ritagliate, palette pastello, sagome a bambola snodata in tinta unita, visi scontornati con Vision (`npm run visi`, `viso1`/`viso2` in `famiglia.json` al posto di `centro`/`zoom`). Verifica: `npm test` PASS e nel provino ogni viso è scontornato e centrato sulla sagoma.
 
