@@ -2477,9 +2477,9 @@ git commit -m "Video definitivo e rifiniture" -m "Co-Authored-By: Claude Opus 5.
 
 ## 16. Pubblicazione e QR (11/12)
 
-- [ ] 16.1 Controllo finale prima di pubblicare. Verifica: `npm test` PASS e `git ls-files | grep -E '^private/|\.mp3$'` non stampa nulla.
+- [x] 16.1 Controllo finale prima di pubblicare. Verifica: `npm test` PASS e `git ls-files | grep -E '^private/|\.mp3$'` non stampa nulla.
 
-- [ ] 16.2 Creare il repo pubblico e attivare Pages su `main:/docs`, **solo dopo il via di Roberto**. Verifica: `gh api repos/jager83/regalo-londra/pages --jq .status` restituisce `built`.
+- [x] 16.2 Creare il repo pubblico e attivare Pages su `main:/docs`, **solo dopo il via di Roberto**. Verifica: `gh api repos/jager83/regalo-londra/pages --jq .status` restituisce `built`.
 
 ```bash
 git branch -M main
