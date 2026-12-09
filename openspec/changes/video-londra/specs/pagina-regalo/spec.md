@@ -34,11 +34,15 @@ Al tocco del bottone la pagina SHALL far partire il video con l'audio, a tutto s
 
 ### Requirement: Fine del video
 
-A fine riproduzione la pagina SHALL lasciare visibile l'ultimo fotogramma, il biglietto, e mostrare il bottone «Riguarda» che riparte dall'inizio.
+A fine riproduzione la pagina SHALL lasciare visibile l'ultimo fotogramma, il biglietto, e mostrare il bottone «Riguarda» che riparte dall'inizio e il link «Scarica il video» che salva l'MP4 sul telefono.
 
 #### Scenario: Riguarda
 - **WHEN** il video finisce e Lorella tocca «Riguarda»
 - **THEN** il video riparte dall'inizio con l'audio
+
+#### Scenario: Scarica il video
+- **WHEN** il video finisce e Lorella tocca «Scarica il video»
+- **THEN** il telefono salva il file MP4 del video
 
 ### Requirement: Accessibilità
 

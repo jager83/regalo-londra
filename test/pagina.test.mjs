@@ -99,3 +99,21 @@ test('la radice del sito non porta alla pagina', async () => {
   assert.match(root, /noindex/);
   assert.ok(!root.includes(config.slug));
 });
+
+test('fine del video: link per scaricarlo', async () => {
+  const page = await openPage(servers.ok.url);
+  assert.equal(await page.$eval('#download', (link) => link.hidden), true);
+  await page.click('#open');
+  await page.waitForSelector('#download:not([hidden])', { timeout: 10000 });
+  const link = await page.$eval('#download', (node) => ({
+    tag: node.tagName,
+    href: node.href,
+    download: node.getAttribute('download'),
+    label: node.getAttribute('aria-label'),
+  }));
+  assert.equal(link.tag, 'A');
+  assert.match(link.href, /\/video\.mp4$/);
+  assert.match(link.download, /\.mp4$/);
+  assert.equal(link.label, 'Scarica il video');
+  await page.close();
+});

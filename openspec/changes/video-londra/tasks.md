@@ -2473,6 +2473,7 @@ Run: `git rm src/scene/cartello.js` e togliere da `src/scene/index.js` la riga `
 git add -A src config.json docs
 git commit -m "Video definitivo e rifiniture" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
+- [x] 15.7 Pacco d'ingresso in carta da pacchi con spago, che si apre a scatti (feedback di Roberto: niente riferimenti a Londra prima del video), e link «Scarica il video» a fine video. Verifica: `npm test` PASS e nelle catture `out/mockup/apertura.png` il pacco si apre in due metà e a fine video compaiono «Riguarda» e «Scarica il video».
 
 ## 16. Pubblicazione e QR (11/12)
 

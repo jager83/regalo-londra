@@ -39,42 +39,125 @@ body {
   outline: 4px solid #1d3557;
   outline-offset: 4px;
 }
-/* ingresso */
+/* ingresso: pacco di carta da pacchi con lo spago */
 .gift {
   align-content: center;
+  background: #ffcfd2;
   display: grid;
-  gap: 56px;
+  gap: 64px;
   inset: 0;
   justify-items: center;
   position: fixed;
 }
+.gift::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: "";
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+}
 .gift__box {
-  background: #c1121f;
-  box-shadow: 8px 10px 0 rgba(43, 29, 14, 0.25);
-  height: 150px;
+  background: radial-gradient(circle, rgba(255, 250, 243, 0.45) 5px, transparent 6px) 0 0 / 28px 28px, #e56b6f;
+  box-shadow: 8px 12px 0 rgba(59, 36, 23, 0.22);
+  height: 230px;
   position: relative;
-  width: 190px;
+  transform: rotate(2deg);
+  width: 260px;
 }
-.gift__ribbon {
-  background: #ffd166;
+.gift__half {
+  background: #c9a27a;
   height: 100%;
-  left: 50%;
   position: absolute;
-  transform: translateX(-50%);
-  width: 28px;
+  top: 0;
+  transition: transform 0.4s steps(4) 0.4s;
+  width: 50%;
 }
-.gift__lid {
-  background: #9d0208;
-  box-shadow: 4px 6px 0 rgba(43, 29, 14, 0.25);
-  height: 44px;
-  left: -14px;
+.gift__half--left {
+  left: 0;
+  transform-origin: 0 100%;
+}
+.gift__half--right {
+  right: 0;
+  transform-origin: 100% 100%;
+}
+.gift__string {
+  background: repeating-linear-gradient(90deg, #fffaf3 0 3px, #e7dcc8 3px 5px);
   position: absolute;
-  top: -40px;
-  transition: transform 0.5s steps(4);
-  width: 218px;
+  transition: transform 0.25s steps(3) 0.15s;
 }
-.is-opening .gift__lid {
-  transform: translate(-30px, -140px) rotate(-24deg);
+.gift__string--v {
+  height: 100%;
+  left: 54%;
+  width: 7px;
+}
+.gift__string--h {
+  height: 7px;
+  top: 44%;
+  width: 100%;
+}
+.gift__bow {
+  left: 47%;
+  position: absolute;
+  top: 29%;
+}
+.gift__tag {
+  background: #fffaf3;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 18% 100%, 0 50%);
+  color: #e56b6f;
+  font: italic 700 22px Georgia, "Times New Roman", serif;
+  padding: 14px 18px 14px 34px;
+  position: absolute;
+  right: -46px;
+  top: 128px;
+  transform: rotate(-12deg);
+}
+.gift__tape {
+  background: rgba(255, 250, 243, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  height: 26px;
+  position: absolute;
+  right: 10px;
+  top: -10px;
+  transform: rotate(18deg);
+  width: 88px;
+}
+.gift__sticker {
+  position: absolute;
+}
+.gift__bow,
+.gift__tag,
+.gift__tape {
+  transition: transform 0.25s steps(3), opacity 0.25s steps(3);
+}
+.is-opening .gift__bow {
+  opacity: 0;
+  transform: translate(40px, -220px) rotate(60deg);
+}
+.is-opening .gift__tag {
+  opacity: 0;
+  transform: translate(160px, -120px) rotate(40deg);
+}
+.is-opening .gift__tape {
+  opacity: 0;
+  transform: translate(60px, -160px) rotate(70deg);
+}
+.is-opening .gift__string--v {
+  transform: translateY(-140%);
+}
+.is-opening .gift__string--h {
+  transform: translateX(140%);
+}
+.is-opening .gift__half--left {
+  transform: translate(-60px, 30px) rotate(-38deg);
+}
+.is-opening .gift__half--right {
+  transform: translate(60px, 30px) rotate(38deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift * {
+    transition: none;
+  }
 }
 /* video */
 .player {
@@ -102,19 +185,41 @@ body {
   top: 50%;
   transform: translate(-50%, -50%) rotate(-1deg);
 }
-.player__again {
+.player__actions {
   bottom: 40px;
-  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  left: 16px;
   position: absolute;
-  transform: translateX(-50%) rotate(-2deg);
+  right: 16px;
+}
+.player__download {
+  display: inline-block;
+  text-decoration: none;
+  transform: rotate(2deg);
+}
+/* hidden vince sui display delle classi */
+[hidden] {
+  display: none;
 }
 </style>
 </head>
 <body>
 <main class="gift">
   <div class="gift__box" aria-hidden="true">
-    <div class="gift__ribbon"></div>
-    <div class="gift__lid"></div>
+    <div class="gift__half gift__half--left">
+      <svg class="gift__sticker" style="left: 22px; top: 22px; transform: rotate(-10deg)" width="56" height="52" viewBox="0 0 56 52"><path d="M28 48 C4 32 2 16 10 9 C17 3 25 6 28 13 C31 6 39 3 46 9 C54 16 52 32 28 48Z" fill="#e56b6f" stroke="#fffaf3" stroke-width="5"/></svg>
+    </div>
+    <div class="gift__half gift__half--right">
+      <svg class="gift__sticker" style="right: 24px; bottom: 20px; transform: rotate(12deg)" width="58" height="58" viewBox="0 0 60 60"><path d="M30 5 L37 22 L56 23 L41 35 L46 54 L30 43 L14 54 L19 35 L4 23 L23 22Z" fill="#f6bd60" stroke="#fffaf3" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="gift__string gift__string--v"></div>
+    <div class="gift__string gift__string--h"></div>
+    <svg class="gift__bow" width="80" height="54" viewBox="0 0 80 54"><g fill="none" stroke="#fffaf3" stroke-width="6" stroke-linecap="round"><path d="M40 30 C10 0 0 40 40 30 C80 40 70 0 40 30"/><path d="M40 30 L24 52 M40 30 L56 52"/></g></svg>
+    <div class="gift__tape"></div>
+    <div class="gift__tag">Per Lorella</div>
   </div>
   <button type="button" class="paper-button" id="open" aria-label="Tocca per aprire il tuo regalo">Tocca per aprire il tuo regalo</button>
 </main>
@@ -125,7 +230,10 @@ body {
     <p>Il video non si è caricato.</p>
     <button type="button" class="paper-button" id="retry" aria-label="Riprova a caricare il video">Riprova</button>
   </div>
-  <button type="button" class="paper-button player__again" id="again" aria-label="Riguarda il video" hidden>Riguarda</button>
+  <div class="player__actions">
+    <button type="button" class="paper-button" id="again" aria-label="Riguarda il video" hidden>Riguarda</button>
+    <a class="paper-button player__download" id="download" href="video.mp4" download="buon-compleanno-lorella.mp4" aria-label="Scarica il video" hidden>Scarica il video</a>
+  </div>
 </section>
 <script>
 const body = document.body;
@@ -135,6 +243,8 @@ const status = document.getElementById('status');
 const error = document.getElementById('error');
 const retry = document.getElementById('retry');
 const again = document.getElementById('again');
+const download = document.getElementById('download');
+const openDelay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
 
 const show = (node, visible) => {
   node.hidden = !visible;
@@ -143,6 +253,7 @@ const show = (node, visible) => {
 const showError = () => {
   show(status, false);
   show(again, false);
+  show(download, false);
   show(error, true);
 };
 
@@ -158,10 +269,12 @@ video.addEventListener('waiting', () => show(status, true));
 video.addEventListener('playing', () => {
   show(status, false);
   show(again, false);
+  show(download, false);
 });
 video.addEventListener('error', showError);
 video.addEventListener('ended', () => {
   show(again, true);
+  show(download, true);
   again.focus();
 });
 
@@ -169,7 +282,7 @@ open.addEventListener('click', () => {
   if (open.disabled) return;
   open.disabled = true;
   body.classList.add('is-opening');
-  // Chrome per Android tiene valida l'interazione dell'utente: l'audio può partire dopo l'animazione del coperchio.
+  // Chrome per Android tiene valida l'interazione dell'utente: l'audio può partire dopo l'apertura del pacco.
   setTimeout(() => {
     body.classList.add('is-playing');
     if (video.error) {
@@ -178,7 +291,7 @@ open.addEventListener('click', () => {
     }
     show(status, video.readyState < 3);
     play();
-  }, 500);
+  }, openDelay);
 });
 
 retry.addEventListener('click', () => {
